@@ -1,0 +1,17 @@
+# yt-dlp is the one dependency that must stay current: sites change and old
+# versions stop working, so it has a floor but no ceiling.
+yt-dlp[default]>=2025.11.0
+
+# Everything else is bounded to the major version the app was written against.
+# run.bat upgrades within these ranges once a day; a new major version (which
+# is where breaking changes land) is only taken by editing this file.
+PySide6-Essentials>=6.10,<7
+# yt-dlp only accepts specific curl_cffi releases for browser impersonation;
+# raise this ceiling when yt-dlp's own supported range moves.
+curl_cffi>=0.10,<0.15
+playwright>=1.49,<2
+certifi
+# Linux: lets yt-dlp read Chrome cookies protected by the system keyring.
+secretstorage; sys_platform == "linux"
+# ffmpeg for running from source. Installed copies ship their own.
+imageio-ffmpeg>=0.6,<1

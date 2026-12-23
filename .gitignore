@@ -1,0 +1,22 @@
+# Environment
+venv/
+__pycache__/
+*.pyc
+
+# Per-machine state — never commit: config holds local paths and settings,
+# logs name every URL downloaded, cookies are sign-ins.
+config.json
+config.json.tmp
+logs/
+downloads/
+*cookies*.txt
+.env
+
+# Build output
+build/
+dist/
+release/
+
+# Local tooling
+.claude/
+*.lnk
